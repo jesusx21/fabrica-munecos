@@ -6,9 +6,9 @@ from tests.stores.sql.fixtures import constants, fixtures
 from tests.stores.test_case import DatabaseTestCase
 
 from database.tables import Sessions, Users
-from hotties_factory.app.entities import Session
-from hotties_factory.database.stores.errors import InvalidId, SessionNotFound, UserNotFound
-from hotties_factory.database.stores.sql.errors import SQLDatabaseError
+from fitness.app.entities import Session
+from fitness.database.stores.errors import InvalidId, SessionNotFound, UserNotFound
+from fitness.database.stores.sql.errors import SQLDatabaseError
 
 
 class TestSQLSessionsStore(DatabaseTestCase):

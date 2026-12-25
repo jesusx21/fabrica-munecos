@@ -8,7 +8,7 @@ from logging.config import fileConfig
 from sqlalchemy import create_engine
 
 from database.metadata import metadata
-from hotties_factory.config import Config
+from fitness.config import Config
 
 
 # this is the Alembic Config object, which provides

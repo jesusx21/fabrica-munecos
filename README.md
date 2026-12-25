@@ -55,10 +55,10 @@ cp config.sample.ini config.ini
 
 ### Database
 
-To setup a local database for the platform we must first create a database in postgres. The default name is `hotties_factory_dev`
+To setup a local database for the platform we must first create a database in postgres. The default name is `fitness_dev`
 
 ```sh
-createdb hotties_factory_dev
+createdb fitness_dev
 ```
 
 #### Autogenerating a migration

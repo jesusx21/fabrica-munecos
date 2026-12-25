@@ -6,10 +6,10 @@ from tests.stores.test_case import DatabaseTestCase
 from .fixtures import constants, fixtures
 
 from database.tables import Users
-from hotties_factory.app.entities import User
-from hotties_factory.app.entities.user import Password
-from hotties_factory.database.stores.errors import EmailAlreadyUsed, InvalidId, UserNotFound
-from hotties_factory.database.stores.sql.errors import SQLDatabaseError
+from fitness.app.entities import User
+from fitness.app.entities.user import Password
+from fitness.database.stores.errors import EmailAlreadyUsed, InvalidId, UserNotFound
+from fitness.database.stores.sql.errors import SQLDatabaseError
 
 
 class TestSQLUsersStore(DatabaseTestCase):

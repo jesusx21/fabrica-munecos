@@ -6,7 +6,7 @@ from unittest import IsolatedAsyncioTestCase
 from tests.config import TestConfig
 
 from database import metadata
-from hotties_factory.database.stores.sql import SQLDatabase
+from fitness.database.stores.sql import SQLDatabase
 
 
 class DatabaseTestCase(IsolatedAsyncioTestCase):

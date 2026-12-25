@@ -1,20 +1,21 @@
-from hotties_factory.config import Config
+from fitness.config import Config
 
 
 class TestConfig(Config):
-    def __init__(self, config_file_path):
-        super().__init__(config_file_path)
+    def __init__(self):
+        super().__init__('tests/config.ini')
 
         self.use_in_memory_database()
 
     def use_sql_database(self):
-        self.database_driver = 'sql'
+        self._database_driver = 'sql'
 
     def use_in_memory_database(self):
-        self.database_driver = 'memory'
+        self._database_driver = 'memory'
 
-    def get_database_driver(self):
-        return self.database_driver
+    @property
+    def database_driver(self) -> str:
+        return self._database_driver
 
     def get_database_name(self):
-        return self.get('database', 'test_database', fallback='hotties_factory_testing')
+        return self.get('database', 'test_database', fallback='fitness_testing')

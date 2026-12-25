@@ -6,9 +6,9 @@ from tests.stores.sql.fixtures import constants, fixtures
 from tests.stores.test_case import DatabaseTestCase
 
 from database.tables import Profiles, Users
-from hotties_factory.app.entities import Profile
-from hotties_factory.database.stores.errors import InvalidId, ProfileNotFound, UserNotFound
-from hotties_factory.database.stores.sql.errors import SQLDatabaseError
+from fitness.app.entities import Profile
+from fitness.database.stores.errors import InvalidId, ProfileNotFound, UserNotFound
+from fitness.database.stores.sql.errors import SQLDatabaseError
 
 
 class TestSQLProfilesStore(DatabaseTestCase):

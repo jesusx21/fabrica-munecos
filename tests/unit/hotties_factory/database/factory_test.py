@@ -1,11 +1,11 @@
 from assertpy import assert_that
 
-from tests.test_case import TestCase
+from test.test_case import TestCase
 
-from hotties_factory.database import DatabaseFactory
-from hotties_factory.database.errors import DatabaseDriverNotSupported
-from hotties_factory.database.stores.memory import InMemoryDatabase
-from hotties_factory.database.stores.sql import SQLDatabase
+from fitness.database import DatabaseFactory
+from fitness.database.errors import DatabaseDriverNotSupported
+from fitness.database.stores.memory import InMemoryDatabase
+from fitness.database.stores.sql import SQLDatabase
 
 class TestDatabaseFactory(TestCase):
     def set_up(self):
