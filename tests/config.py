@@ -1,4 +1,4 @@
-from fitness.config import Config
+from config import Config
 
 
 class TestConfig(Config):

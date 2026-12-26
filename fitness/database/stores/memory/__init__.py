@@ -1,6 +1,6 @@
+from database.stores.memory.users import InMemoryUsersStore
 from fitness.database.stores.memory.profiles import InMemoryProfilesStore
 from fitness.database.stores.memory.sessions import InMemorySessionsStore
-from fitness.database.stores.memory.users import InMemoryUsersStore
 
 
 class InMemoryDatabase:

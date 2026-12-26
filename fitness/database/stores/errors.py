@@ -2,8 +2,7 @@ from copy import deepcopy
 
 from sqlalchemy.exc import NoResultFound
 
-from ..errors import DatabaseError
-
+from fitness.database.errors import DatabaseError
 
 class InvalidData(DatabaseError):
     def __init__(self, data: dict, error: Exception = None):

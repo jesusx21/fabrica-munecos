@@ -2,7 +2,8 @@ from datetime import date, datetime
 from unittest.mock import patch
 from uuid import UUID, uuid4
 
-from tests.stores.sql.fixtures import constants, fixtures
+from tests.database.stores.sql.fixtures import constants
+from tests.stores.sql.fixtures import fixtures
 from tests.stores.test_case import DatabaseTestCase
 
 from database.tables import Profiles, Users

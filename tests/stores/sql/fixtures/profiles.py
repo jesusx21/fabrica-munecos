@@ -1,7 +1,7 @@
 from datetime import date
 from uuid import uuid4
 
-from tests.stores.sql.fixtures import constants
+from tests.database.stores.sql.fixtures import constants
 
 profiles_data = [
     {

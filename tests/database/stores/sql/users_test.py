@@ -2,39 +2,35 @@ from datetime import datetime
 from unittest.mock import patch
 from uuid import UUID, uuid4
 
-from tests.stores.test_case import DatabaseTestCase
-from .fixtures import constants, fixtures
+from .fixtures import constants, load_fixtures
+from tests.database.stores.sql import SQLTestCase
 
+from database.stores.errors import EmailAlreadyUsed, InvalidId, UserNotFound
+from database.stores.sql.errors import SQLDatabaseError
 from database.tables import Users
-from fitness.app.entities import User
-from fitness.app.entities.user import Password
-from fitness.database.stores.errors import EmailAlreadyUsed, InvalidId, UserNotFound
-from fitness.database.stores.sql.errors import SQLDatabaseError
+from domain.core import Password
+from domain.entities import User
 
 
-class TestSQLUsersStore(DatabaseTestCase):
-    async def asyncSetUp(self):
-        await super().asyncSetUp()
+class TestSQLUsersStore(SQLTestCase):
+    async def async_set_up(self):
+        await super().async_set_up()
 
-        statement = Users \
-            .insert() \
-            .values(fixtures.users)
-
-        await self.execute(statement)
+        await load_fixtures(self.engine, 'users')
 
         self.database = self.get_database()
 
 class TestCreateUser(TestSQLUsersStore):
-    async def asyncSetUp(self):
-        await super().asyncSetUp()
+    async def async_set_up(self):
+        await super().async_set_up()
 
+        password = Password('fake-hash', 'fake-salt')
         self.user = User(
             names='Jon',
             last_names='Doe',
-            email='jon.doe@gmail.com'
+            email='jon.doe@gmail.com',
+            password=password
         )
-        self.user.set_password('fake-hash', 'fake-salt')
-
 
     async def test_create_user(self):
         user_created = await self.database.users.create(self.user)

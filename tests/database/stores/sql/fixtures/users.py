@@ -1,8 +1,12 @@
 from uuid import uuid4
 
-from tests.stores.sql.fixtures import constants
+from . import constants
 
-users_data = [
+from database.tables import Users
+
+user_fixtures = {
+    'table': Users,
+    'data': [
     {
         'id': constants.FIRST_USER_ID,
         'names': 'Juan Carlos',
@@ -43,4 +47,5 @@ users_data = [
         'password_hash': '202cb962ac59075b964b07152d234b70',
         'password_salt': 'carlos_salt_202'
     }
-]
+    ]
+}
