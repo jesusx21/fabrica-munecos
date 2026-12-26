@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta
 
-from tests.stores.sql.fixtures import constants
+from tests.database.stores.sql.fixtures import constants
 
 sessions_data = [
     {

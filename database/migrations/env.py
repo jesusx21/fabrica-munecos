@@ -8,7 +8,7 @@ from logging.config import fileConfig
 from sqlalchemy import create_engine
 
 from database.metadata import metadata
-from fitness.config import Config
+from config import Config
 
 
 # this is the Alembic Config object, which provides
@@ -31,7 +31,8 @@ target_metadata = metadata
 # ... etc.
 
 def get_database_url():
-    return Config('./config.ini').get_sql_database_connection_url('psycopg2')
+    return Config('./config.ini') \
+        .get_sql_database_connection_url('psycopg2')
 
 def run_migrations_offline() -> None:
     """Run migrations in 'offline' mode.

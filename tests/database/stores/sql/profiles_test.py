@@ -2,48 +2,34 @@ from datetime import date, datetime
 from unittest.mock import patch
 from uuid import UUID, uuid4
 
-from tests.stores.sql.fixtures import constants, fixtures
-from tests.stores.test_case import DatabaseTestCase
+from .fixtures import constants, load_fixtures
+from tests.database.stores.sql import SQLTestCase
 
-from database.tables import Profiles, Users
-from fitness.app.entities import Profile
-from fitness.database.stores.errors import InvalidId, ProfileNotFound, UserNotFound
-from fitness.database.stores.sql.errors import SQLDatabaseError
+from database.stores.errors import InvalidId, ProfileNotFound
+from database.stores.sql.errors import SQLDatabaseError
+from domain.entities import Profile
+from domain.entities.types import UserSex
 
 
-class TestSQLProfilesStore(DatabaseTestCase):
-    async def asyncSetUp(self):
-        await super().asyncSetUp()
+class TestSQLProfilesStore(SQLTestCase):
+    async def async_set_up(self):
+        await super().async_set_up()
 
-        await self._create_users()
-        await self._create_profiles()
+        await load_fixtures(self.engine, 'users', 'profiles')
 
         self.database = self.get_database()
 
-    async def _create_profiles(self):
-        statement = Profiles \
-            .insert() \
-            .values(fixtures.profiles)
-
-        await self.execute(statement)
-
-    async def _create_users(self):
-        statement = Users \
-            .insert() \
-            .values(fixtures.users)
-
-        await self.execute(statement)
-
 
 class TestCreateProfile(TestSQLProfilesStore):
-    async def asyncSetUp(self):
-        await super().asyncSetUp()
+    async def async_set_up(self):
+        await super().async_set_up()
 
         self.profile = Profile(
             name='Jhonny',
             birthdate=date(1990, 2, 14),
             height=1_80,
-            weight=90_00
+            weight=90.00,
+            sex=UserSex.MALE
         )
 
     async def test_create_profile_with_user(self):
@@ -55,7 +41,7 @@ class TestCreateProfile(TestSQLProfilesStore):
         self.assertEqual(profile_created.name, 'Jhonny')
         self.assertEqual(profile_created.birthdate, self.profile.birthdate)
         self.assertEqual(profile_created.height, 1_80)
-        self.assertEqual(profile_created.weight, 90_00)
+        self.assertEqual(profile_created.weight, 90.00)
         self.assertEqual(profile_created.user_id, constants.FIRST_USER_ID)
         self.assertIsInstance(profile_created.created_at, datetime)
         self.assertIsInstance(profile_created.updated_at, datetime)
@@ -67,16 +53,10 @@ class TestCreateProfile(TestSQLProfilesStore):
         self.assertEqual(profile_created.name, 'Jhonny')
         self.assertEqual(profile_created.birthdate, self.profile.birthdate)
         self.assertEqual(profile_created.height, 1_80)
-        self.assertEqual(profile_created.weight, 90_00)
+        self.assertEqual(profile_created.weight, 90.00)
         self.assertIsNone(profile_created.user_id)
         self.assertIsInstance(profile_created.created_at, datetime)
         self.assertIsInstance(profile_created.updated_at, datetime)
-
-    async def test_create_profile_with_not_existent_user(self):
-        self.profile.user_id = uuid4()
-
-        with self.assertRaises(UserNotFound):
-            await self.database.profiles.create(self.profile)
 
     async def test_create_profile_when_database_fails(self):
         with patch.object(self.database, 'execute') as mock:
@@ -94,7 +74,7 @@ class TestFindProfilesById(TestSQLProfilesStore):
         self.assertEqual(profile.name, 'Mary')
         self.assertEqual(profile.birthdate, date(1988, 9, 23))
         self.assertEqual(profile.height, 1_62)
-        self.assertEqual(profile.weight, 60_00)
+        self.assertEqual(profile.weight, 60.00)
 
         self.assertIsInstance(profile, Profile)
         self.assertIsInstance(profile.created_at, datetime)

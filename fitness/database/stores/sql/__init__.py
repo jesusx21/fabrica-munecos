@@ -1,8 +1,8 @@
 from sqlalchemy.ext.asyncio import AsyncEngine
 
-from fitness.database.stores.sql.profiles import SQLProfilesStore
+from database.stores.sql.profiles import SQLProfilesStore
+from database.stores.sql.users import SQLUsersStore
 from fitness.database.stores.sql.sessions import SQLSessionsStore
-from fitness.database.stores.sql.users import SQLUsersStore
 
 
 class SQLDatabase:
