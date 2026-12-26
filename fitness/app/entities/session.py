@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from fitness.app.core.entity import Entity
+from domain.core import Entity
 
 class Session(Entity):
     def __init__(

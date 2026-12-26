@@ -1,3 +1,3 @@
-from fitness.app.entities.profile import Profile  # noqa: F401
-from fitness.app.entities.session import Session  # noqa: F401
-from fitness.app.entities.user import Password, User  # noqa: F401
+from .session import Session  # noqa: F401
+from domain.core import Password  # noqa: F401
+from domain.entities import Profile, User  # noqa: F401

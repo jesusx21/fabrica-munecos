@@ -22,6 +22,10 @@ class User(Entity):
         self.email = email
         self.password = password
 
+    @property
+    def full_name(self):
+        return f"{self.names} {self.last_names}"
+
     def add_password(self, raw_password: str):
         self.password = Password.encode(raw_password)
 

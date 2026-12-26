@@ -1,4 +1,5 @@
 from datetime import date, datetime, timezone
+from decimal import Decimal
 from uuid import UUID
 
 from dateutil import relativedelta
@@ -14,8 +15,8 @@ class Profile(Entity):
         sex: UserSex,
         birthdate: date,
         id: UUID = None,
-        height: float = None,
-        weight: float = None,
+        height: int = None,
+        weight: Decimal = None,
         user_id: UUID = None,
         created_at: datetime = None,
         updated_at: datetime = None

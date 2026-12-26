@@ -4,7 +4,7 @@ from assertpy import assert_that
 from unittest import IsolatedAsyncioTestCase
 
 from .config import TestConfig
-from fitness.database.stores.memory import InMemoryDatabase
+from database.stores.memory import InMemoryDatabase
 
 
 class TestCase(IsolatedAsyncioTestCase):
