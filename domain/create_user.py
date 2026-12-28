@@ -20,10 +20,10 @@ class CreateUser:
         password: str,
         names: str,
         last_names: str,
-        birthdate: date,
-        sex: UserSex,
-        height: int,
-        weight: Decimal
+        birthdate: date = None,
+        sex: UserSex = None,
+        height: int = None,
+        weight: Decimal = None
     ):
         self._database = database
         self._email = email

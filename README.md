@@ -1,91 +1,90 @@
-# La Fabrica de Muñecos
+# Fitness Machine
 
-The purpose of this project is the server for La Fabrica de Muñecos,.
+API server for Fitness Machine, built with Falcon and PostgreSQL.
 
-## Setup
+## Requirements
 
-### Requirements
+- Python 3.9 or later
+- GNU Make
+- PostgreSQL (to run the server with the default SQL configuration)
 
-To make it easier for us to test and maintain code, we should have a clean python environment dedicated for the project.
-For this, we can install pyenv and pyenv-virtualenv to manage virtual python environments.
-
-```sh
-brew install pyenv pyenv-virtualenv
-```
-
-Now add the next lines to the bottom of your shell configuration file (e.g. `.bashrc` or `.zshrc`) and restart the terminal after.
+On macOS, install Make and PostgreSQL with Homebrew:
 
 ```sh
-eval "$(pyenv init -)"
-eval "$(pyenv virtualenv-init -)"
+brew install make postgresql
 ```
 
-First we need to install python 3.9.0 in pyenv
+## Installation
+
+From the project root, create and activate a virtual environment:
 
 ```sh
-pyenv install 3.9.0
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
-To create and activate a python virtual environment excecute
-
-```sh
-pyenv virtualenv 3.9.0 <env_name>
-pyenv activate <env_name>
-```
-
-Once activated, we can install the project dependencies to that environment
-
-```sh
-make install
-```
-
-To install dev dependencies
+Install the development dependencies, including the common and test dependencies:
 
 ```sh
 make install-dev
 ```
 
-### Configuration
+### Add a dependency
 
-To add configuration values:
+Use the Makefile targets to install a package and automatically register its installed version in the appropriate requirements file. Run one command per package:
+
+```sh
+# Application dependency: adds it to requirements/common.txt
+make install httpx
+
+# Development or test dependency: adds it to requirements/dev.txt
+make install-dev pytest
+```
+
+The package is installed in the active Python environment and recorded with a pinned version.
+
+Create the configuration file:
 
 ```sh
 cp config.sample.ini config.ini
 ```
 
-### Database
-
-To setup a local database for the platform we must first create a database in postgres. The default name is `fitness_dev`
+The sample configuration uses PostgreSQL, the `postgres` user, and the `fitness_dev` database. Update `config.ini` if your setup uses different values, then create the database:
 
 ```sh
 createdb fitness_dev
 ```
 
-#### Autogenerating a migration
-
-If we modify the database structure, we can use alembic or make to auto-generate a script for this new migration with the following command:
+Apply the database migrations:
 
 ```sh
-alembic revision --autogenerate -m "What this migration does"
+make migration-run
 ```
 
-This will generate a new script that will create the modifications of the database.
-In case we need to tune the migration further, we can modify the auto-generated script to include all the required changes
+## Run the server
 
-#### Run a migration
+With the virtual environment activated and PostgreSQL available, start the development server:
 
 ```sh
-alembic upgrade head
+make start-dev
 ```
 
-and
+This starts Uvicorn with automatic reload. The API is available at `http://127.0.0.1:8000`; the health check endpoint is `http://127.0.0.1:8000/api/v1/health`.
+
+## Run tests
+
+Run the test suite with:
 
 ```sh
-make run-migrations
+make test
 ```
 
-if we want to run until a specific migration we pass the revision id
+This uses nose2 and the test discovery configuration in `nose2.cfg`.
 
-```sh
-alembic upgrade <revision id>
-```
+## Other commands
+
+- `make install`: installs the development dependencies.
+- `make install-prod`: installs production dependencies if `requirements/production.txt` exists.
+- `make lint`: runs Flake8.
+- `make migration-create`: prompts for a message and creates a migration.
+- `make rollback-run REVISION=-1`: rolls back a migration (set `REVISION` to choose another revision).

@@ -26,6 +26,8 @@ class TestCase(IsolatedAsyncioTestCase):
         pass
 
     def setUp(self):
+        self._config = TestConfig()
+
         self.set_up()
 
     def tearDown(self):
